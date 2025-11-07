@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackerNoon - Proof of Usefulness Hackathon</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f8f8 50%, #ffffff 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 80px;
+            background: white;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #00ff00;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .logo-section img {
+            height: 50px;
+        }
+        
+        .partner-text {
+            font-size: 24px;
+            color: #00ff00;
+            font-weight: 600;
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+            border-left: 8px solid #ff4444;
+            box-shadow: 0 4px 16px rgba(255, 68, 68, 0.1);
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .problem-headline {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        
+        .problem-headline-highlight {
+            display: block;
+            font-size: 48px;
+            font-weight: 900;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #ff4444 0%, #ff6666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        .pain-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .pain-item {
+            display: flex;
+            gap: 15px;
+            align-items: start;
+        }
+        
+        .pain-icon {
+            color: #ff4444;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .pain-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .pain-text strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+        
+        /* Impact Section */
+        .impact-section {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 50px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff4444 0%, #ffa000 100%);
+        }
+        
+        .impact-headline {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .impact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .impact-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #ffa000;
+            transform: translateY(-5px);
+        }
+        
+        .impact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            filter: grayscale(1) brightness(1.5);
+        }
+        
+        .impact-text {
+            font-size: 16px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .impact-text strong {
+            color: #ffa000;
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            margin-bottom: 50px;
+        }
+        
+        .solution-headline {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .solution-headline::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #00ff00 0%, #00cc00 100%);
+            border-radius: 3px;
+        }
+        
+        .solution-subhead {
+            font-size: 19px;
+            color: #666;
+            margin-bottom: 50px;
+            margin-top: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00ff00 0%, #00cc00 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 255, 0, 0.15);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+        
+        .feature-desc {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .feature-highlight {
+            color: #00aa00;
+            font-weight: 700;
+        }
+        
+        /* Scale Section */
+        .scale-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .scale-item {
+            padding: 20px;
+        }
+        
+        .scale-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #00ff00;
+            margin-bottom: 10px;
+        }
+        
+        .scale-label {
+            font-size: 16px;
+            color: #cccccc;
+            font-weight: 500;
+        }
+        
+        /* Trust Section */
+        .trust-section {
+            background: #f8f8f8;
+            padding: 50px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .trust-headline {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+        
+        .sponsor-logo {
+            background: white;
+            padding: 30px 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px;
+            min-height: 100px;
+        }
+        
+        .sponsor-logo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .sponsor-logo img {
+            height: 45px;
+            width: auto;
+            max-width: 140px;
+            display: block;
+            object-fit: contain;
+        }
+        
+        /* Investment Section */
+        .investment-section {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            padding: 50px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .investment-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .investment-amount {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+        
+        .investment-desc {
+            font-size: 16px;
+            color: #1a1a1a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 18px 50px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .cta-button:hover {
+            background: white;
+            color: #1a1a1a;
+            border-color: #00ff00;
+        }
+        
+        @media print {
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+<script defer="" data-domain="proof-of-usefulness.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script></head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/HackerNoon_Logo.png" alt="HackerNoon" style="height: 50px;">
+            </div>
+        </div>
+
+        <!-- Problem Section -->
+        <div class="problem-section">
+            <div class="section-title">The Challenge</div>
+            <div class="problem-headline">
+                You sponsor hackathons. Developers build amazing products.
+                <span class="problem-headline-highlight">But they won't write about them.</span>
+            </div>
+            
+            <div class="pain-points">
+                <div class="pain-item">
+                    <span class="pain-icon">⚠</span>
+                    <div class="pain-text">
+                        <strong>Documentation bottleneck:</strong> Developers hate writing, creating a content generation gap for sponsors
+                    </div>
+                </div>
+                
+                <div class="pain-item">
+                    <span class="pain-icon">⚠</span>
+                    <div class="pain-text">
+                        <strong>Post-event abandonment:</strong> Projects die when the hackathon ends and prizes are distributed
+                    </div>
+                </div>
+                
+                <div class="pain-item">
+                    <span class="pain-icon">⚠</span>
+                    <div class="pain-text">
+                        <strong>Low submission rates:</strong> High sign-ups (hundreds) convert to less than 3% actual project submissions
+                    </div>
+                </div>
+                
+                <div class="pain-item">
+                    <span class="pain-icon">⚠</span>
+                    <div class="pain-text">
+                        <strong>Short-term engagement:</strong> Traditional 3-day formats limit depth and sustained product adoption
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Section -->
+        <div class="impact-section">
+            <div class="impact-headline">The Cost of Traditional Hackathons</div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">💸</div>
+                    <div class="impact-text">
+                        <strong>Wasted Investment</strong>
+                        Minimal lasting ROI with zero developer retention after event ends
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-icon">📭</div>
+                    <div class="impact-text">
+                        <strong>No Authentic Content</strong>
+                        Zero case studies or real-world examples to showcase capabilities
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-icon">📊</div>
+                    <div class="impact-text">
+                        <strong>Vanity Metrics Only</strong>
+                        Thousands of sign-ups but no actual product adoption or deployment
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-icon">⏱️</div>
+                    <div class="impact-text">
+                        <strong>Missed Advocacy</strong>
+                        Lost opportunity to convert participants into long-term brand advocates
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution Section -->
+        <div class="solution-section">
+            <div class="solution-headline">How We Solve This</div>
+            <div class="solution-subhead">A 6-month campaign that automates content, sustains engagement, and drives real adoption</div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">✨</span>
+                        1-Click Blog Conversion
+                    </div>
+                    <div class="feature-desc">
+                        We solve the "developers won't write" problem. <span class="feature-highlight">Automatically generate long-form blog posts</span> from their live use cases—no documentation burden, instant content.
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">⏱</span>
+                        6-Month Sustained Engagement
+                    </div>
+                    <div class="feature-desc">
+                        Not a one-day event. <span class="feature-highlight">Six months of continuous developer support</span> ensures projects mature, deploy, and create lasting value for your product.
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">💰</span>
+                        $100K+ Prize Pool Incentive
+                    </div>
+                    <div class="feature-desc">
+                        Creates <span class="feature-highlight">real financial motivation for developers to learn, build, and deploy</span> on your platform—driving genuine product adoption, not vanity sign-ups.
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">🎯</span>
+                        Organic Advocate Creation
+                    </div>
+                    <div class="feature-desc">
+                        Auto-generated social badges, hero images, and backlinks <span class="feature-highlight">turn participants into organic advocates</span> promoting their work and your product.
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">🚀</span>
+                        Minimal Sponsor Lift
+                    </div>
+                    <div class="feature-desc">
+                        You provide logos and boilerplates. <span class="feature-highlight">We handle everything else</span>—content, marketing, community management, paid amplification.
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-title">
+                        <span class="feature-icon">📢</span>
+                        Semi-Organic + Paid Marketing
+                    </div>
+                    <div class="feature-desc">
+                        HackerNoon amplifies organically (blogs, PRs, newsletters, influencers) <span class="feature-highlight">+ guaranteed 10M+ paid reach</span> to targeted developers.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale Section -->
+        <div class="scale-section">
+            <div class="scale-item">
+                <div class="scale-number">100K+</div>
+                <div class="scale-label">Pre-Engaged Developer Community</div>
+            </div>
+            <div class="scale-item">
+                <div class="scale-number">~8,000</div>
+                <div class="scale-label">Expected Participants</div>
+            </div>
+            <div class="scale-item">
+                <div class="scale-number">6 Months</div>
+                <div class="scale-label">Sustained Campaign Duration</div>
+            </div>
+        </div>
+
+        <!-- Trust Section -->
+        <div class="trust-section">
+            <div class="trust-headline">Onboarded Sponsors</div>
+            <div class="sponsor-logos">
+                <div class="sponsor-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Neo4j-logo2024color.png" alt="Neo4J" style="height: 45px; width: auto; max-width: 140px; object-fit: contain;">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="https://cdn.worldvectorlogo.com/logos/brightdata.svg" alt="Bright Data" style="height: 45px; width: auto; max-width: 140px; object-fit: contain;">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="https://cdn.worldvectorlogo.com/logos/storyblok-logo.svg" alt="Storyblok" style="height: 45px; width: auto; max-width: 140px; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Section -->
+        <div class="investment-section">
+            <div class="investment-label">Campaign Investment</div>
+            <div class="investment-amount">$45,000</div>
+            <div class="investment-desc">
+                6-month comprehensive campaign with guaranteed reach, automated content generation, and complete execution
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <a href="https://calendly.com/hackerhodl/new" class="cta-button">Schedule a Walkthrough</a>
+        </div>
+    </div>
+
+</body></html>
